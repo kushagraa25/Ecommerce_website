@@ -16,7 +16,6 @@ const AddProduct = () => {
     navigate('/');
     return null;
   }
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!image) return alert('Please select an image');
@@ -50,7 +49,6 @@ const AddProduct = () => {
       setLoading(false);
     }
   };
-
   return (
     <div style={{ maxWidth: '600px', margin: '40px auto', background: '#18181b', padding: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
       <h2 style={{ color: '#f97316', marginBottom: '20px' }}>Add New Product</h2>
@@ -97,7 +95,6 @@ const AddProduct = () => {
     </div>
   );
 };
-
 const inputStyle = {
   padding: '12px',
   background: '#09090b',
@@ -107,5 +104,4 @@ const inputStyle = {
   fontSize: '15px',
   outline: 'none'
 };
-
 export default AddProduct;

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../redux/cartSlice';
+import { useToast } from '../context/ToastContext';
 import '../styles/product.css';
 
 const ProductDetail = () => {
@@ -9,6 +10,7 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
+  const { showToast } = useToast();
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -34,7 +36,7 @@ const ProductDetail = () => {
         imageUrl: product.imageUrl,
         qty: 1
       }));
-      alert('Successfully added to your cart!');
+      showToast(`"${product.name}" added to cart! 🛒`, 'success');
     }
   };
 
